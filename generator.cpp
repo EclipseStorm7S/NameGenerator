@@ -99,6 +99,13 @@ int main() {
     std::string filename;
     std::cin >> filename;
 
+    int complexity;
+    std::cout << "Pattern adherence (2+, default is 5): ";
+    std::cin >> complexity;
+    if (!(complexity >= 2)) {
+        complexity = 2;
+    }
+
     std::cout << "Building model, please wait...\n";
     std::ifstream file(filename);
     if (!file.is_open()) {
@@ -114,7 +121,7 @@ int main() {
 
         for (const auto& name : names) {
             for (size_t i = 0; i < name.length(); ++i) {
-                size_t len = std::min<size_t>(4, name.length() - i);
+                size_t len = std::min<size_t>(complexity-1, name.length() - i);
                 std::string chunk = name.substr(i, len);
                 root.addLayer(chunk);
             }
@@ -146,7 +153,7 @@ while (true) {
             ModelLayer* chosen = nullptr;
 
             //This next bit is kinda complex, but essentially checks for matching strings.
-            for (int len = std::min(5, (int)outputString.length()); len >= 1; --len) {
+            for (int len = std::min(complexity, (int)outputString.length()); len >= 1; --len) {
                 std::string suffix = outputString.substr(outputString.length() - len, len);
                 next = root.getEndChild(suffix);
                 if (next != nullptr){
